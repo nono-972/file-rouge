@@ -30,6 +30,9 @@ class Acteur
     #[ORM\ManyToMany(targetEntity: Film::class, mappedBy: 'acteurs')]
     private Collection $films;
 
+    #[ORM\Column]
+    private ?bool $statut = null;
+
     public function __construct()
     {
         $this->films = new ArrayCollection();
@@ -99,6 +102,18 @@ class Acteur
         if ($this->films->removeElement($film)) {
             $film->removeActeur($this);
         }
+
+        return $this;
+    }
+
+    public function isStatut(): ?bool
+    {
+        return $this->statut;
+    }
+
+    public function setStatut(bool $statut): static
+    {
+        $this->statut = $statut;
 
         return $this;
     }

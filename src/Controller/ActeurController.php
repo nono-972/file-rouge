@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/acteur')]
 final class ActeurController extends AbstractController
@@ -28,8 +29,11 @@ final class ActeurController extends AbstractController
         $acteur = new Acteur();
         $form = $this->createForm(ActeurType::class, $acteur);
         $form->handleRequest($request);
+        $statut = true;
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $statut = $form->get('statut')->getData();
+            $acteur->setStatut($statut);
             $entityManager->persist($acteur);
             $entityManager->flush();
 
@@ -51,6 +55,7 @@ final class ActeurController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_acteur_edit', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN', message: 'Vous devez être administrateur pour accéder à cette page.')]
     public function edit(Request $request, Acteur $acteur, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(ActeurType::class, $acteur);
@@ -69,6 +74,7 @@ final class ActeurController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_acteur_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN', message: 'Vous devez être administrateur pour accéder à cette page.')]
     public function delete(Request $request, Acteur $acteur, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$acteur->getId(), $request->getPayload()->getString('_token'))) {

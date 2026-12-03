@@ -38,6 +38,11 @@ security:
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
+    role_hierarchy:
+       ROLE_VISITEUR: ROLE_VISITEUR
+       ROLE_UTILISATEUR: ROLE_VISITEUR
+       ROLE_CONTRIBUTEUR: ROLE_UTILISATEUR
+       ROLE_ADMIN: ROLE_CONTRIBUTEUR
 
 when@test:
     security:

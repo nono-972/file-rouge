@@ -25,6 +25,9 @@ class Commentaire
     #[ORM\ManyToOne(inversedBy: 'commentaires')]
     private ?User $users = null;
 
+    #[ORM\Column]
+    private ?bool $statut = null;
+
 
     public function getId(): ?int
     {
@@ -75,6 +78,18 @@ class Commentaire
     public function setUsers(?User $users): static
     {
         $this->users = $users;
+
+        return $this;
+    }
+
+    public function isStatut(): ?bool
+    {
+        return $this->statut;
+    }
+
+    public function setStatut(bool $statut): static
+    {
+        $this->statut = $statut;
 
         return $this;
     }
