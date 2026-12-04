@@ -24,19 +24,20 @@ final class ActeurController extends AbstractController
     }
 
     #[Route('/new', name: 'app_acteur_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_CONTRIBUTEUR', message: 'Vous devez être contributeur pour accéder à cette page.')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $acteur = new Acteur();
         $form = $this->createForm(ActeurType::class, $acteur);
         $form->handleRequest($request);
-        $statut = true;
+        $statut = $this->getUser()->getRoles()[0] === 'ROLE_ADMIN' ? true : false;
 
         if ($form->isSubmitted() && $form->isValid()) {
             $statut = $form->get('statut')->getData();
             $acteur->setStatut($statut);
             $entityManager->persist($acteur);
             $entityManager->flush();
-
+            
             return $this->redirectToRoute('app_acteur_index', [], Response::HTTP_SEE_OTHER);
         }
 

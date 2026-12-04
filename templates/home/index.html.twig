@@ -3,8 +3,11 @@
 {% block title %}Hello HomeController!{% endblock %}
 
 {% block body %}
+{% include "partials/header.html.twig" %}
 
-<h1>Bienvenue {user.nom} {user.prenom} sur ciné.com !</h1>
+<h1>Bienvenue {{ user.prenom }} sur ciné.com !</h1>
 
 <p>Vous pourrez voir ici, tout type de films sortie récemment et les acteurs qui ont joués dedans.</p>
+
+{% include "partials/footer.html.twig" %}
 {% endblock %}
