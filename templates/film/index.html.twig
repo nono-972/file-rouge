@@ -26,8 +26,8 @@
                 <td>{{ film.image }}</td>
                 <td>{{ film.titre }}</td>
                 <td>{{ film.description }}</td>
-                <td>{{ film.DateDeSortie ? film.DateDeSortie|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ film.PeriodeDeProduction ? film.PeriodeDeProduction|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ film.DateDeSortie ? film.DateDeSortie|date('Y-m-d') }}</td>
+                <td>{{ film.PeriodeDeProduction ? film.PeriodeDeProduction|date('Y-m-d') }}</td>
                 <td>
                     <a href="{{ path('app_film_show', {'id': film.id}) }}">show</a>
                     <a href="{{ path('app_film_edit', {'id': film.id}) }}">edit</a>

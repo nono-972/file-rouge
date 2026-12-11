@@ -54,11 +54,18 @@ class Film
     #[ORM\Column]
     private ?bool $statut = null;
 
+    /**
+     * @var Collection<int, Image>
+     */
+    #[ORM\ManyToMany(targetEntity: Image::class, inversedBy: 'films')]
+    private Collection $images;
+
     public function __construct()
     {
         $this->genres = new ArrayCollection();
         $this->commentaires = new ArrayCollection();
         $this->acteurs = new ArrayCollection();
+        $this->images = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -230,6 +237,37 @@ class Film
     public function setStatut(bool $statut): static
     {
         $this->statut = $statut;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, image>
+     */
+    public function getImages(): Collection
+    {
+        return $this->images;
+    }
+
+    public function addImage(image $image): static
+    {
+        if (!$this->images->contains($image)) {
+            $this->images->add($image);
+        }
+
+        return $this;
+    }
+
+    public function removeImage(image $image): static
+    {
+        $this->images->removeElement($image);
+
+        return $this;
+    }
+
+    public function setupdatedAt(\DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }

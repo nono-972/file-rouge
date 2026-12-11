@@ -32,6 +32,7 @@ final class FilmController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $film->setupdatedAt(new \DateTimeImmutable());
             $entityManager->persist($film);
             $entityManager->flush();
 
@@ -60,6 +61,7 @@ final class FilmController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $film->setupdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
 
             return $this->redirectToRoute('app_film_index', [], Response::HTTP_SEE_OTHER);
@@ -82,4 +84,22 @@ final class FilmController extends AbstractController
 
         return $this->redirectToRoute('app_film_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/image/{id}/delete', name: 'app_film_image_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN', message: 'Vous devez être administrateur pour accéder à cette page.')]
+    public function deleteImage(Request $request, Image $image, EntityManagerInterface $em): Response
+    {
+        if (!$this->isCsrfTokenValid('delete-image-'.$image->getId(), $request->request->get('_token'))) {
+            return new JsonResponse(['error' => 'Jeton CSRF invalide'], Response::HTTP_FORBIDDEN);
+        }
+
+        $filmId = $image->getFilm()?->getId();
+
+        $em->remove($image);
+        $em->flush();
+
+        $this->addFlash('success', 'Image supprimée.');
+
+        return $this->redirectToRoute('app_film_edit', ['id' => $filmId]);
+     }
 }

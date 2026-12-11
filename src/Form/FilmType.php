@@ -20,9 +20,12 @@ class FilmType extends AbstractType
             ->add('description')
             ->add('DateDeSortie')
             ->add('PeriodeDeProduction')
+            ->add('statut')
             ->add('acteurs', EntityType::class, [
                 'class' => Acteur::class,
-                'choice_label' => 'id',
+                'choice_label' => function(Acteur $acteur) {
+                    return ucfirst($acteur->getNom()) . ' ' . ucfirst($acteur->getPrenom());
+                },
                 'multiple' => true,
             ])
         ;

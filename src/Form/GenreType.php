@@ -15,6 +15,7 @@ class GenreType extends AbstractType
     {
         $builder
             ->add('nom')
+            ->add('statut')
             ->add('film', EntityType::class, [
                 'class' => Film::class,
                 'choice_label' => 'id',

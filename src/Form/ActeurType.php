@@ -3,9 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Acteur;
-use App\Entity\Film;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -16,12 +15,11 @@ class ActeurType extends AbstractType
         $builder
             ->add('nom')
             ->add('prenom')
-            ->add('DateDeNaissance')
-            ->add('films', EntityType::class, [
-                'class' => Film::class,
-                'choice_label' => 'id',
-                'multiple' => true,
+            ->add('DateDeNaissance', DateType::class, [
+                'label'=>'Date de naissance'
+
             ])
+            ->add('statut')
         ;
     }
 

@@ -17,6 +17,7 @@ class CommentaireType extends AbstractType
         $builder
             ->add('contenu')
             ->add('note')
+            ->add('statut')
             ->add('film', EntityType::class, [
                 'class' => Film::class,
                 'choice_label' => 'id',

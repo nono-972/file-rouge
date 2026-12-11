@@ -29,11 +29,11 @@
             </tr>
             <tr>
                 <th>DateDeSortie</th>
-                <td>{{ film.DateDeSortie ? film.DateDeSortie|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ film.DateDeSortie ? film.DateDeSortie|date('Y-m-d') }}</td>
             </tr>
             <tr>
                 <th>PeriodeDeProduction</th>
-                <td>{{ film.PeriodeDeProduction ? film.PeriodeDeProduction|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ film.PeriodeDeProduction ? film.PeriodeDeProduction|date('Y-m-d') }}</td>
             </tr>
         </tbody>
     </table>

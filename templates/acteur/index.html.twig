@@ -21,7 +21,7 @@
                 <td>{{ acteur.id }}</td>
                 <td>{{ acteur.nom }}</td>
                 <td>{{ acteur.prenom }}</td>
-                <td>{{ acteur.DateDeNaissance ? acteur.DateDeNaissance|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ acteur.DateDeNaissance ? acteur.DateDeNaissance|date('Y-m-d')}}</td>
                 <td>
                     <a href="{{ path('app_acteur_show', {'id': acteur.id}) }}">show</a>
                     <a href="{{ path('app_acteur_edit', {'id': acteur.id}) }}">edit</a>
